@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="portalGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="50%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#EEF2FF" />
+  <ellipse cx="32" cy="32" rx="20" ry="9" transform="rotate(-30 32 32)" stroke="url(#portalGrad)" stroke-width="2.75" />
+  <ellipse cx="32" cy="32" rx="20" ry="9" transform="rotate(30 32 32)" stroke="url(#portalGrad)" stroke-width="2.75" />
+  <circle cx="32" cy="32" r="5" fill="url(#portalGrad)" />
+  <circle cx="48" cy="19" r="2.5" fill="#4F46E5" />
+  <circle cx="16" cy="45" r="2.5" fill="#059669" />
+  <path d="M47 44L48.5 47.5L52 49L48.5 50.5L47 54L45.5 50.5L42 49L45.5 47.5L47 44Z" fill="#7C3AED" />
+</svg>
