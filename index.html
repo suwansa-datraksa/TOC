@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="ศูนย์รวมสื่อการเรียนการสอนออนไลน์ วิชาฟิสิกส์ 1 ดาราศาสตร์ วิทยาศาสตร์โลกและอวกาศ และวิทยาศาสตร์กายภาพ 2 รวม 20 บทเรียนแบบโต้ตอบ"
+  />
+  <title>ศูนย์รวมสื่อการเรียนการสอนออนไลน์ | วิทยาศาสตร์และฟิสิกส์</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/images/portal-logo.svg" />
+
+  <!-- Google Fonts: Prompt, Sarabun & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a class="skip-link" href="#curriculum-container">ข้ามไปยังสารบัญบทเรียน</a>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar" role="banner">
+    <div class="container navbar-inner">
+      <a class="brand" href="#top" aria-label="ศูนย์รวมสื่อการเรียนการสอนออนไลน์ กลับสู่ด้านบน">
+        <img
+          src="./assets/images/portal-logo.svg"
+          alt="โลโก้ศูนย์รวมสื่อการเรียนการสอนออนไลน์"
+          class="brand-logo"
+          width="40"
+          height="40"
+        />
+        <div class="brand-text">
+          <span class="brand-title">ศูนย์รวมสื่อการเรียนการสอนออนไลน์</span>
+          <span class="brand-subtitle">Science &amp; Physics Interactive Hub</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="ทางลัดรายวิชา">
+        <a href="#section-physics-m4" class="nav-link" data-jump-subject="physics-m4">ฟิสิกส์ 1</a>
+        <a href="#section-astronomy-m6" class="nav-link" data-jump-subject="astronomy-m6">ดาราศาสตร์ / โลกและอวกาศ</a>
+        <a href="#section-physical-science-m5" class="nav-link" data-jump-subject="physical-science-m5">วิทยาศาสตร์กายภาพ 2</a>
+      </nav>
+
+      <div class="nav-progress-pill" aria-live="polite" title="ความคืบหน้าการเรียนทั้งหมด">
+        <span class="nav-progress-dot" aria-hidden="true"></span>
+        <span><span class="nav-pill-label">เรียนแล้ว </span><strong id="nav-completed-count">0</strong>/20<span class="nav-pill-label"> บท</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Subtle Interactive Particle/Orbit Canvas -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-pulse" aria-hidden="true"></span>
+        <span>คลังบทเรียนออนไลน์แบบโต้ตอบ • 3 รายวิชา • 20 บทเรียน</span>
+      </div>
+
+      <h1 id="hero-heading" class="hero-title">
+        ศูนย์รวมสื่อการเรียนการสอนออนไลน์<br />
+        <span class="hero-title-accent">กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</span>
+      </h1>
+
+      <p class="hero-description">
+        ประตูสู่บทเรียนดิจิทัลเชิงโต้ตอบครบทั้ง 3 รายวิชา ได้แก่ ฟิสิกส์ 1 (ม.4)
+        ดาราศาสตร์ / วิทยาศาสตร์โลกและอวกาศ (ม.6) และวิทยาศาสตร์กายภาพ 2 (ม.5)
+        พร้อมระบบค้นหาบทเรียน คัดลอกลิงก์ และบันทึกความคืบหน้าการเรียนอัตโนมัติ
+      </p>
+
+      <!-- Study Progress Dashboard -->
+      <section class="progress-dashboard" id="progress-dashboard" aria-labelledby="progress-dashboard-heading">
+        <div class="progress-overall">
+          <div class="progress-overall-info">
+            <div class="progress-heading-row">
+              <div class="progress-heading-group">
+                <h2 id="progress-dashboard-heading" class="progress-heading">
+                  ความคืบหน้าการเรียนของคุณ
+                </h2>
+                <span class="progress-percent-badge" id="overall-progress-percent">0%</span>
+              </div>
+              <button
+                type="button"
+                class="progress-details-toggle"
+                id="progress-details-toggle"
+                aria-expanded="false"
+                aria-controls="progress-details-panel"
+              >
+                <span class="progress-toggle-label">รายละเอียดรายวิชา</span>
+                <svg class="progress-toggle-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+            <p class="progress-subtext" id="overall-progress-text">
+              เรียนจบแล้ว 0 จาก 20 บทเรียน (บันทึกอัตโนมัติในเบราว์เซอร์)
+            </p>
+            <div
+              class="progress-bar-track"
+              role="progressbar"
+              aria-label="ความคืบหน้าการเรียนรวมทั้งหมด"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="overall-progress-track"
+            >
+              <div class="progress-bar-fill" id="overall-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Details Panel on Mobile (Always Visible on Desktop) -->
+        <div id="progress-details-panel" class="progress-details-panel">
+          <!-- Per-Subject Mini Progress Cards -->
+          <div class="subject-stats-grid" id="subject-stats-grid">
+            <button
+              type="button"
+              class="subject-stat-card subject-theme-physics"
+              data-filter-shortcut="physics-m4"
+              aria-label="กรองเฉพาะวิชาฟิสิกส์ 1 ระดับชั้น ม.4"
+            >
+              <img
+                src="./assets/images/subject-physics.svg"
+                alt=""
+                class="subject-stat-icon"
+                width="44"
+                height="44"
+              />
+              <div class="subject-stat-body">
+                <div class="subject-stat-top">
+                  <span class="subject-stat-name">ฟิสิกส์ 1</span>
+                  <span class="subject-stat-grade">ม.4</span>
+                </div>
+                <div class="subject-stat-meta">
+                  <span id="stat-physics-m4-text">0 / 3 บท</span>
+                  <span id="stat-physics-m4-pct">0%</span>
+                </div>
+                <div class="mini-progress-track" aria-hidden="true">
+                  <div class="mini-progress-fill" id="stat-physics-m4-bar" style="width: 0%;"></div>
+                </div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="subject-stat-card subject-theme-astronomy"
+              data-filter-shortcut="astronomy-m6"
+              aria-label="กรองเฉพาะวิชาดาราศาสตร์ / วิทยาศาสตร์โลกและอวกาศ ระดับชั้น ม.6"
+            >
+              <img
+                src="./assets/images/subject-astronomy.svg"
+                alt=""
+                class="subject-stat-icon"
+                width="44"
+                height="44"
+              />
+              <div class="subject-stat-body">
+                <div class="subject-stat-top">
+                  <span class="subject-stat-name">ดาราศาสตร์ / โลกและอวกาศ</span>
+                  <span class="subject-stat-grade">ม.6</span>
+                </div>
+                <div class="subject-stat-meta">
+                  <span id="stat-astronomy-m6-text">0 / 10 บท</span>
+                  <span id="stat-astronomy-m6-pct">0%</span>
+                </div>
+                <div class="mini-progress-track" aria-hidden="true">
+                  <div class="mini-progress-fill" id="stat-astronomy-m6-bar" style="width: 0%;"></div>
+                </div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="subject-stat-card subject-theme-physical-science"
+              data-filter-shortcut="physical-science-m5"
+              aria-label="กรองเฉพาะวิชาวิทยาศาสตร์กายภาพ 2 ระดับชั้น ม.5"
+            >
+              <img
+                src="./assets/images/subject-physical-science.svg"
+                alt=""
+                class="subject-stat-icon"
+                width="44"
+                height="44"
+              />
+              <div class="subject-stat-body">
+                <div class="subject-stat-top">
+                  <span class="subject-stat-name">วิทยาศาสตร์กายภาพ 2</span>
+                  <span class="subject-stat-grade">ม.5</span>
+                </div>
+                <div class="subject-stat-meta">
+                  <span id="stat-physical-science-m5-text">0 / 7 บท</span>
+                  <span id="stat-physical-science-m5-pct">0%</span>
+                </div>
+                <div class="mini-progress-track" aria-hidden="true">
+                  <div class="mini-progress-fill" id="stat-physical-science-m5-bar" style="width: 0%;"></div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="progress-details-actions">
+            <button
+              type="button"
+              class="btn-reset-progress"
+              id="reset-progress-btn"
+              aria-haspopup="dialog"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>รีเซ็ตความคืบหน้า</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Sticky Filter & Real-Time Search Toolbar -->
+  <section class="controls-bar" aria-label="ตัวกรองรายวิชาและช่องค้นหาบทเรียน">
+    <div class="container controls-inner">
+      <!-- Mobile Subject Dropdown (<= 767px) -->
+      <div class="mobile-subject-select-wrap">
+        <label for="mobile-subject-select" class="sr-only">เลือกหมวดหมู่รายวิชา</label>
+        <span id="mobile-select-dot" class="mobile-select-dot" data-subject="all" aria-hidden="true"></span>
+        <select id="mobile-subject-select" class="mobile-subject-select" aria-label="เลือกหมวดหมู่รายวิชา">
+          <option value="all">ทั้งหมด (20 บท)</option>
+          <option value="physics-m4">ฟิสิกส์ 1 (3 บท)</option>
+          <option value="astronomy-m6">ดาราศาสตร์ / วิทยาศาสตร์โลกและอวกาศ (10 บท)</option>
+          <option value="physical-science-m5">วิทยาศาสตร์กายภาพ 2 (7 บท)</option>
+        </select>
+        <svg class="mobile-select-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </div>
+
+      <!-- Desktop/Tablet Subject Filter Tabs (>= 768px) -->
+      <div class="filter-tabs-wrap">
+        <div class="filter-tabs" role="tablist" aria-label="หมวดหมู่รายวิชา">
+          <button
+            type="button"
+            class="filter-tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-subject="all"
+          >
+            <span>ทั้งหมด (20 บท)</span>
+          </button>
+
+          <button
+            type="button"
+            class="filter-tab"
+            role="tab"
+            aria-selected="false"
+            data-subject="physics-m4"
+          >
+            <span class="tab-dot tab-dot-physics" aria-hidden="true"></span>
+            <span>ฟิสิกส์ 1</span>
+            <span class="tab-badge">3</span>
+          </button>
+
+          <button
+            type="button"
+            class="filter-tab"
+            role="tab"
+            aria-selected="false"
+            data-subject="astronomy-m6"
+          >
+            <span class="tab-dot tab-dot-astronomy" aria-hidden="true"></span>
+            <span>ดาราศาสตร์ / วิทยาศาสตร์โลกและอวกาศ</span>
+            <span class="tab-badge">10</span>
+          </button>
+
+          <button
+            type="button"
+            class="filter-tab"
+            role="tab"
+            aria-selected="false"
+            data-subject="physical-science-m5"
+          >
+            <span class="tab-dot tab-dot-physical-science" aria-hidden="true"></span>
+            <span>วิทยาศาสตร์กายภาพ 2</span>
+            <span class="tab-badge">7</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <label for="search-input" class="sr-only">ค้นหาบทเรียน</label>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="ค้นหาบทเรียน เช่น คลื่น, ดาว, แรง, พลังงาน, บทที่ 3..."
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          id="search-clear"
+          class="search-clear"
+          aria-label="ล้างคำค้นหา"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Non-Sticky Results Count & Link Mode Bar -->
+  <div class="toolbar-meta-bar">
+    <div class="container toolbar-meta">
+      <span class="results-count" id="results-count" aria-live="polite">แสดง 20 จาก 20 บทเรียน</span>
+
+      <label class="new-tab-switch" for="new-tab-toggle" title="สลับวิธีเปิดลิงก์บทเรียน">
+        <input type="checkbox" id="new-tab-toggle" checked />
+        <span class="switch-track" aria-hidden="true">
+          <span class="switch-thumb"></span>
+        </span>
+        <span class="switch-label">เปิดบทเรียนในแท็บใหม่</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Main Curriculum Directory -->
+  <main id="curriculum-container" class="curriculum-main container">
+    <noscript>
+      <div class="noscript-notice">
+        กรุณาเปิดใช้งาน JavaScript ในเบราว์เซอร์ เพื่อใช้งานระบบกรองรายวิชา ค้นหาบทเรียน และติดตามความคืบหน้าการเรียน
+      </div>
+    </noscript>
+  </main>
+
+  <!-- Academic Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-header">
+          <img
+            src="./assets/images/portal-logo.svg"
+            alt="โลโก้ศูนย์รวมสื่อการเรียนการสอนออนไลน์"
+            width="36"
+            height="36"
+          />
+          <div>
+            <h2 class="footer-title">ศูนย์รวมสื่อการเรียนการสอนออนไลน์</h2>
+            <p class="footer-author">จัดทำโดย ครูสุวรรณษา เดชรักษา</p>
+          </div>
+        </div>
+        <p class="footer-note">
+          คลังสื่อการเรียนการสอนวิทยาศาสตร์ระดับมัธยมศึกษาตอนปลาย รวบรวมบทเรียนออนไลน์จำนวน 20 บทเรียน เพื่อการเรียนรู้ด้วยตนเองและการทบทวนบทเรียนอย่างเป็นระบบ
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <h3 class="footer-links-heading">ทางลัดไปยังรายวิชา</h3>
+        <ul class="footer-links-list">
+          <li>
+            <a href="#section-physics-m4" class="footer-link" data-jump-subject="physics-m4">
+              <span class="footer-dot tab-dot-physics" aria-hidden="true"></span>
+              หมวดที่ 1: ฟิสิกส์ 1 (ระดับชั้น ม.4) — 3 บท
+            </a>
+          </li>
+          <li>
+            <a href="#section-astronomy-m6" class="footer-link" data-jump-subject="astronomy-m6">
+              <span class="footer-dot tab-dot-astronomy" aria-hidden="true"></span>
+              หมวดที่ 2: ดาราศาสตร์ / วิทยาศาสตร์โลกและอวกาศ (ระดับชั้น ม.6) — 10 บท
+            </a>
+          </li>
+          <li>
+            <a href="#section-physical-science-m5" class="footer-link" data-jump-subject="physical-science-m5">
+              <span class="footer-dot tab-dot-physical-science" aria-hidden="true"></span>
+              หมวดที่ 3: วิทยาศาสตร์กายภาพ 2 (ฟิสิกส์) (ระดับชั้น ม.5) — 7 บท
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-actions">
+        <a href="#top" class="btn-back-top">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6" />
+          </svg>
+          <span>กลับขึ้นด้านบน</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; ศูนย์รวมสื่อการเรียนการสอนออนไลน์ • จัดทำโดย ครูสุวรรณษา เดชรักษา</span>
+        <span>รวมทั้งหมด 3 รายวิชา 20 บทเรียน</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Back-to-Top Button -->
+  <button
+    type="button"
+    id="fab-back-top"
+    class="fab-back-top"
+    aria-label="กลับขึ้นด้านบน"
+    title="กลับขึ้นด้านบน"
+    hidden
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+
+  <!-- Reset Progress Confirmation Modal -->
+  <div
+    id="reset-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reset-modal-title"
+    aria-describedby="reset-modal-desc"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      </div>
+      <h2 id="reset-modal-title" class="modal-title">ยืนยันการรีเซ็ตความคืบหน้า</h2>
+      <p id="reset-modal-desc" class="modal-description">
+        คุณต้องการล้างข้อมูลบทเรียนที่ทำเครื่องหมายว่าเรียนแล้วทั้งหมดใช่หรือไม่ การดำเนินการนี้ไม่สามารถย้อนกลับได้
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="reset-cancel-btn" class="btn-modal-cancel">ยกเลิก</button>
+        <button type="button" id="reset-confirm-btn" class="btn-modal-confirm">ยืนยันรีเซ็ต</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Script -->
+  <script src="./app.js" defer></script>
+</body>
+</html>
